@@ -1,0 +1,269 @@
+@import "tailwindcss";
+
+@theme {
+  --font-serif: "Playfair Display", Georgia, Cambria, "Times New Roman", serif;
+  --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+
+  --color-porcelain: #FFFDFE;
+  --color-blush: #FFF0F5;
+  --color-blush-deep: #FCE4EC;
+  --color-rose-border: #F4C2D7;
+  --color-rose-primary: #E94E89;
+  --color-rose-soft: #F48FB1;
+  --color-rose-rich: #D81B60;
+  --color-rose-deep: #AD1457;
+  --color-burgundy: #881337;
+  --color-plum: #2D1622;
+  --color-rose-muted: #7A5466;
+  --color-emerald-velvet: #059669;
+  --color-amber-lock: #E65100;
+}
+
+@layer base {
+  html {
+    background-color: #FFFDFE;
+    color: #2D1622;
+    font-family: var(--font-sans);
+    scroll-behavior: smooth;
+  }
+
+  body {
+    min-height: 100vh;
+    overflow-x: hidden;
+    background-color: #FFFDFE;
+    background-image:
+      radial-gradient(ellipse 80% 45% at 50% -8%, rgba(252, 228, 236, 0.9), transparent 62%),
+      radial-gradient(ellipse 55% 40% at 88% 22%, rgba(255, 240, 245, 0.85), transparent 65%),
+      radial-gradient(ellipse 60% 48% at 12% 78%, rgba(252, 228, 236, 0.55), transparent 70%);
+  }
+
+  /* Custom refined rose scrollbar */
+  ::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+  ::-webkit-scrollbar-track {
+    background: #FFFDFE;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: rgba(244, 143, 177, 0.55);
+    border-radius: 9999px;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: rgba(233, 78, 137, 0.65);
+  }
+}
+
+/* Pure CSS root wrapper (no background images) */
+.royal-grain {
+  background-color: transparent;
+}
+
+/* Light Rose Glassmorphism panels */
+.glass-royal {
+  background: linear-gradient(160deg, rgba(255, 255, 255, 0.96) 0%, rgba(255, 247, 250, 0.94) 100%);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid #F4C2D7;
+  box-shadow: 0 18px 46px -22px rgba(173, 20, 87, 0.14);
+}
+
+.glass-bar {
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.97) 0%, rgba(255, 246, 249, 0.98) 100%);
+  backdrop-filter: blur(22px);
+  -webkit-backdrop-filter: blur(22px);
+  border: 1px solid #F4C2D7;
+  box-shadow:
+    0 20px 52px -14px rgba(136, 19, 55, 0.18),
+    0 4px 16px -4px rgba(233, 78, 137, 0.14),
+    inset 0 1px 0 rgba(255, 255, 255, 0.9);
+}
+
+/* Deep Rose / Burgundy gradient accent text */
+.text-gold-gradient {
+  background: linear-gradient(135deg, #881337 0%, #AD1457 42%, #E94E89 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* Selected seat solid vibrant rose gradient */
+.seat-selected-gold {
+  background: linear-gradient(145deg, #E94E89 0%, #D81B60 100%);
+  color: #FFFFFF;
+  border: 1px solid #AD1457;
+  box-shadow:
+    0 6px 18px -4px rgba(216, 27, 96, 0.48),
+    0 2px 6px rgba(136, 19, 55, 0.2),
+    inset 0 1px 1px rgba(255, 255, 255, 0.4);
+}
+
+/* Booked seat muted light rose gray with subtle diagonal strike-through */
+.seat-booked {
+  background:
+    linear-gradient(
+      135deg,
+      transparent calc(50% - 0.75px),
+      rgba(184, 161, 172, 0.55) 50%,
+      transparent calc(50% + 0.75px)
+    ),
+    #F3E8ED;
+  border: 1px solid #E5D3DC;
+  color: #B8A1AC;
+}
+
+/* Held / Locked seat warm soft amber-coral pulsing outline */
+@keyframes lock-pulse {
+  0%, 100% {
+    border-color: rgba(230, 81, 0, 0.6);
+    box-shadow: 0 0 0 0 rgba(230, 81, 0, 0.18);
+  }
+  50% {
+    border-color: #E65100;
+    box-shadow: 0 0 12px 1px rgba(230, 81, 0, 0.28);
+  }
+}
+
+.seat-locked-pulse {
+  animation: lock-pulse 2.2s ease-in-out infinite;
+  background: #FFF3E0;
+  border-color: #E65100;
+}
+
+/* Vibrant Rose CTA button shimmer hover */
+.btn-gold-shimmer {
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(110deg, #D81B60 0%, #E94E89 48%, #F48FB1 100%);
+  color: #FFFFFF;
+  box-shadow:
+    0 10px 26px -8px rgba(233, 78, 137, 0.5),
+    inset 0 1px 0 rgba(255, 255, 255, 0.35);
+  transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.25s ease;
+}
+
+.btn-gold-shimmer::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  width: 55%;
+  transform: translateX(-160%) skewX(-22deg);
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(255, 255, 255, 0.45) 50%,
+    transparent 100%
+  );
+  transition: transform 0.75s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.btn-gold-shimmer:hover::after {
+  transform: translateX(280%) skewX(-22deg);
+}
+
+.btn-gold-shimmer:hover {
+  transform: translateY(-1px);
+  box-shadow:
+    0 14px 30px -6px rgba(216, 27, 96, 0.52),
+    inset 0 1px 0 rgba(255, 255, 255, 0.45);
+}
+
+.btn-gold-shimmer:active {
+  transform: translateY(0px) scale(0.99);
+}
+
+/* Soft ambient stage light breathing */
+@keyframes stage-breathe {
+  0%, 100% {
+    opacity: 0.72;
+    transform: translateX(-50%) scaleX(1);
+  }
+  50% {
+    opacity: 1;
+    transform: translateX(-50%) scaleX(1.04);
+  }
+}
+
+.stage-glow {
+  animation: stage-breathe 6s ease-in-out infinite;
+}
+
+/* Modal entrance animation */
+@keyframes modal-rise {
+  0% {
+    opacity: 0;
+    transform: translateY(18px) scale(0.975);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.animate-modal-rise {
+  animation: modal-rise 0.32s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+/* Hide scrollbars on horizontal mobile seat map wrapper */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* Ticket pass side notch mask */
+.ticket-pass-notch {
+  position: relative;
+}
+
+/* Subtle rose dot pattern inside ticket pass */
+.ticket-lattice {
+  background-image: radial-gradient(rgba(233, 78, 137, 0.08) 1px, transparent 1px);
+  background-size: 16px 16px;
+}
+
+@keyframes fade-in-up {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fade-in-up {
+  animation: fade-in-up 0.45s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .seat-locked-pulse,
+  .stage-glow {
+    animation: none;
+  }
+}
+
+/* Print only the digital ticket pass */
+@media print {
+  body * {
+    visibility: hidden !important;
+  }
+  #printable-ticket-pass,
+  #printable-ticket-pass * {
+    visibility: visible !important;
+  }
+  #printable-ticket-pass {
+    position: fixed !important;
+    left: 50% !important;
+    top: 24px !important;
+    transform: translateX(-50%) !important;
+    width: 640px !important;
+    max-width: 94vw !important;
+    box-shadow: none !important;
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+}
