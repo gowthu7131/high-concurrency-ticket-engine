@@ -13,6 +13,7 @@ import threading
 import time
 from dataclasses import dataclass
 from typing import Optional
+from urllib.parse import urlsplit, urlunsplit
 
 from django.conf import settings
 
@@ -56,6 +57,21 @@ class SeatLockManager:
     def key_for(seat_id: int | str) -> str:
         return f"lock:seat:{seat_id}"
 
+    @staticmethod
+    def _redact_url(url: str) -> str:
+        """Mask Redis password in logs (important for Upstash rediss:// URLs)."""
+        try:
+            parts = urlsplit(url)
+            if parts.password:
+                user = parts.username or ""
+                host = parts.hostname or ""
+                port = f":{parts.port}" if parts.port else ""
+                netloc = f"{user}:***@{host}{port}"
+                return urlunsplit((parts.scheme, netloc, parts.path, parts.query, parts.fragment))
+        except Exception:
+            pass
+        return url
+
     def _get_redis(self):
         if redis is None:
             return None
@@ -66,16 +82,28 @@ class SeatLockManager:
             return None
         try:
             url = getattr(settings, "REDIS_URL", "redis://127.0.0.1:6379/0")
-            client = redis.Redis.from_url(
-                url,
-                decode_responses=True,
-                socket_connect_timeout=0.35,
-                socket_timeout=0.35,
+            timeout = float(
+                getattr(
+                    settings,
+                    "REDIS_SOCKET_TIMEOUT",
+                    2.0 if url.startswith("rediss://") else 0.5,
+                )
             )
+            kwargs = {
+                "decode_responses": True,
+                "socket_connect_timeout": timeout,
+                "socket_timeout": timeout,
+                "retry_on_timeout": True,
+            }
+            if url.startswith("rediss://"):
+                kwargs["ssl_cert_reqs"] = getattr(
+                    settings, "REDIS_SSL_CERT_REQS", "required"
+                )
+            client = redis.Redis.from_url(url, **kwargs)
             client.ping()
             self._client = client
             self._logged_fallback = False
-            logger.info("Connected to Redis lock backend at %s", url)
+            logger.info("Connected to Redis lock backend at %s", self._redact_url(url))
             return self._client
         except Exception as exc:
             self._client = None

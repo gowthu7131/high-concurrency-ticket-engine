@@ -8,7 +8,8 @@ import type {
   SeatTier,
 } from '../types/booking';
 
-const API_BASE = (import.meta.env.VITE_API_BASE_URL as string | undefined)?.replace(/\/$/, '') || '';
+const rawApiUrl = (import.meta.env.VITE_API_URL || import.meta.env.VITE_API_BASE_URL || '').trim();
+const API_BASE = rawApiUrl.replace(/\/+$/, '');
 const REQUEST_TIMEOUT_MS = 6000;
 const DEFAULT_LOCK_TTL_SECONDS = 300;
 
